@@ -5,3 +5,5 @@ disable-model-invocation: true
 ---
 
 Call the Skill tool twice, for "grilling" and "domain-modeling".
+
+Wait for the user to invoke "to-sepec" and "to-tickets" before writing specs and tickets.

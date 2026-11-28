@@ -21,6 +21,8 @@ Format a round like so:
 **Recomended**: <your recommended answer>
 ```
 
+Use `a)`, `b)` etc to distinguish choiches.
+
 Next round will start at question `**Q3**`.
 
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
