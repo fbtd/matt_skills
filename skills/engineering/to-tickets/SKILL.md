@@ -83,9 +83,9 @@ Do NOT close or modify any parent issue.
 
 <issue-template>
 
-## Parent
+## Spec
 
-The parent issue's title followed by its reference on the tracker.
+*This issue is part of the following feature:* The spec issue's title followed by its reference on the tracker.
 
 ## What to build
 

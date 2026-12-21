@@ -10,24 +10,25 @@ Work the tree in **rounds**. The **frontier** is every decision whose prerequisi
 Format a round like so:
 
 ```
-**Q1** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
-
-**Recomended**: <your recommended answer>
+**Q1** - **<question title>**
+<question body, might include multiple paragraphs>
+a) <labels> <choiche a>
+b) <labels> <choiche b>
+c) <labels> <choiche c>
+...
 
 ---
 
-**Q2** - **<question title>**: <question body, might be multiple paragraphs, including multiple choices>
-
-**Recomended**: <your recommended answer>
+**Q2** - ...
 ```
-
-Use `a)`, `b)` etc to distinguish choiches.
 
 Next round will start at question `**Q3**`.
 
+**Labels**: `recommended`, `easier to implement`, `quickfix`,... Feel free to make up your own. The only rule, is that at least one of the choices has to be labeled `recommended`.
+
 Each round the user answers reshapes the tree: settled decisions push the frontier outward and unblock questions that depended on them. Recompute the frontier and ask the next round. A question whose answer depends on another question still open in this round belongs to a _later_ round, not this one.
 
-Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent with a fresh context window to find it; wait until the all the sub-agents are done, then ask the questions.
+Finding _facts_ is your job, never the user's. When a frontier question needs a fact from the environment (filesystem, tools, etc.), dispatch a sub-agent with a fresh context window to find it; wait until the all the sub-agents are done, before asking questions.
 
 Interpret "ar" as "Accept recommended answer"
 
